@@ -42,49 +42,71 @@ Ein vollständiges, lokal installierbares Online-Bestellsystem für Ihre Keramik
 
 ## 🚀 Installation
 
-### Voraussetzungen
+### ⚡ 1-Click Installation (Empfohlen)
+
+```bash
+# 1. Projekt herunterladen/entpacken
+# 2. In das Projektverzeichnis wechseln
+cd keramikwerkstatt-bestellsystem
+
+# 3. 1-Click Installation starten
+./install          # Universal (alle Plattformen)
+# ODER
+./install.sh       # Linux/macOS
+# ODER
+install.bat        # Windows (Doppelklick oder in CMD)
+# ODER
+node install.js    # Cross-Platform mit Node.js
+```
+
+**Das war's! 🎉** Das System ist sofort einsatzbereit.
+
+### 🎯 Nach der Installation
+
+```bash
+# Server starten
+./start.sh         # Linux/macOS
+start.bat          # Windows
+npm start          # Alle Plattformen
+```
+
+**URLs aufrufen:**
+- **Online-Shop**: http://localhost:3000
+- **Admin-Panel**: http://localhost:3000/admin
+
+### 📋 Manuelle Installation (falls gewünscht)
+
+#### Voraussetzungen
 - **Node.js** (Version 16 oder höher)
 - **npm** (wird mit Node.js installiert)
 - Windows, macOS oder Linux
 
-### Schritt 1: Projekt herunterladen
-```bash
-# Repository klonen oder ZIP herunterladen
-git clone <repository-url>
-cd keramikwerkstatt-bestellsystem
-```
+#### Schritte
+1. **Projekt herunterladen**
+   ```bash
+   git clone <repository-url>
+   cd keramikwerkstatt-bestellsystem
+   ```
 
-### Schritt 2: Setup ausführen
-```bash
-# Setup-Script ausführen (erstellt Verzeichnisse)
-node setup.js
-```
+2. **Setup ausführen**
+   ```bash
+   node setup.js
+   ```
 
-### Schritt 3: Abhängigkeiten installieren
-```bash
-# Alle benötigten Module installieren
-npm install
-```
+3. **Abhängigkeiten installieren**
+   ```bash
+   npm install
+   ```
 
-### Schritt 4: Datenbank initialisieren
-```bash
-# SQLite-Datenbank erstellen und mit Beispieldaten füllen
-npm run init-db
-```
+4. **Datenbank initialisieren**
+   ```bash
+   npm run init-db
+   ```
 
-### Schritt 5: Server starten
-```bash
-# Produktionsserver starten
-npm start
-
-# Oder für Entwicklung mit Auto-Reload
-npm run dev
-```
-
-### Schritt 6: System aufrufen
-Öffnen Sie Ihren Browser und gehen Sie zu:
-- **Online-Shop**: http://localhost:3000
-- **Admin-Panel**: http://localhost:3000/admin
+5. **Server starten**
+   ```bash
+   npm start
+   ```
 
 ## 🔑 Standard-Anmeldedaten
 
