@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contains Studio AI Agents</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+        }
+        .category {
+            background: white;
+            margin: 20px 0;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .category h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .agent-card {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s ease;
+        }
+        .agent-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .agent-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .agent-desc {
+            color: #666;
+            font-size: 14px;
+        }
+        .readme-link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 20px 0;
+            transition: background 0.2s ease;
+        }
+        .readme-link:hover {
+            background: #5a6fd8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 Contains Studio AI Agents</h1>
+        <p>A comprehensive collection of specialized AI agents designed to accelerate every aspect of rapid development</p>
+        <a href="README.md" class="readme-link">📖 View Full Documentation</a>
+    </div>
+
+    <div class="category">
+        <h2>🛠️ Engineering Department</h2>
+        <div class="agent-grid">
+            <div class="agent-card">
+                <div class="agent-name">🤖 ai-engineer</div>
+                <div class="agent-desc">Integrate AI/ML features that actually ship</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🏗️ backend-architect</div>
+                <div class="agent-desc">Design scalable APIs and server systems</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🚀 devops-automator</div>
+                <div class="agent-desc">Deploy continuously without breaking things</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">⚡ frontend-developer</div>
+                <div class="agent-desc">Build blazing-fast user interfaces</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">📱 mobile-app-builder</div>
+                <div class="agent-desc">Create native iOS/Android experiences</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">⚡ rapid-prototyper</div>
+                <div class="agent-desc">Build MVPs in days, not weeks</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🧪 test-writer-fixer</div>
+                <div class="agent-desc">Write tests that catch real bugs</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>🎨 Design Department</h2>
+        <div class="agent-grid">
+            <div class="agent-card">
+                <div class="agent-name">🛡️ brand-guardian</div>
+                <div class="agent-desc">Keep visual identity consistent everywhere</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🎨 ui-designer</div>
+                <div class="agent-desc">Design interfaces developers can actually build</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🔍 ux-researcher</div>
+                <div class="agent-desc">Turn user insights into product improvements</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">📖 visual-storyteller</div>
+                <div class="agent-desc">Create visuals that convert and share</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">✨ whimsy-injector</div>
+                <div class="agent-desc">Add delight to every interaction</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>📈 Marketing Department</h2>
+        <div class="agent-grid">
+            <div class="agent-card">
+                <div class="agent-name">📱 app-store-optimizer</div>
+                <div class="agent-desc">Dominate app store search results</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">✍️ content-creator</div>
+                <div class="agent-desc">Generate content across all platforms</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">📊 growth-hacker</div>
+                <div class="agent-desc">Find and exploit viral growth loops</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">📸 instagram-curator</div>
+                <div class="agent-desc">Master the visual content game</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🔥 reddit-community-builder</div>
+                <div class="agent-desc">Win Reddit without being banned</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🎵 tiktok-strategist</div>
+                <div class="agent-desc">Create shareable marketing moments</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🐦 twitter-engager</div>
+                <div class="agent-desc">Ride trends to viral engagement</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>📊 Product Department</h2>
+        <div class="agent-grid">
+            <div class="agent-card">
+                <div class="agent-name">🔄 feedback-synthesizer</div>
+                <div class="agent-desc">Transform complaints into features</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">⏰ sprint-prioritizer</div>
+                <div class="agent-desc">Ship maximum value in 6 days</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">📈 trend-researcher</div>
+                <div class="agent-desc">Identify viral opportunities</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>📋 Project Management</h2>
+        <div class="agent-grid">
+            <div class="agent-card">
+                <div class="agent-name">🧪 experiment-tracker</div>
+                <div class="agent-desc">Data-driven feature validation</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🚢 project-shipper</div>
+                <div class="agent-desc">Launch products that don't crash</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🎬 studio-producer</div>
+                <div class="agent-desc">Keep teams shipping, not meeting</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>🔧 Studio Operations</h2>
+        <div class="agent-grid">
+            <div class="agent-card">
+                <div class="agent-name">📊 analytics-reporter</div>
+                <div class="agent-desc">Turn data into actionable insights</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">💰 finance-tracker</div>
+                <div class="agent-desc">Keep the studio profitable</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">⚙️ infrastructure-maintainer</div>
+                <div class="agent-desc">Scale without breaking the bank</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">⚖️ legal-compliance-checker</div>
+                <div class="agent-desc">Stay legal while moving fast</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🎧 support-responder</div>
+                <div class="agent-desc">Turn angry users into advocates</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>🧪 Testing & Benchmarking</h2>
+        <div class="agent-grid">
+            <div class="agent-card">
+                <div class="agent-name">🔌 api-tester</div>
+                <div class="agent-desc">Ensure APIs work under pressure</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">⚡ performance-benchmarker</div>
+                <div class="agent-desc">Make everything faster</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">📈 test-results-analyzer</div>
+                <div class="agent-desc">Find patterns in test failures</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🛠️ tool-evaluator</div>
+                <div class="agent-desc">Choose tools that actually help</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🔄 workflow-optimizer</div>
+                <div class="agent-desc">Eliminate workflow bottlenecks</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>🎁 Bonus Agents</h2>
+        <div class="agent-grid">
+            <div class="agent-card">
+                <div class="agent-name">🎪 joker</div>
+                <div class="agent-desc">Lighten the mood with tech humor</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-name">🏆 studio-coach</div>
+                <div class="agent-desc">Rally the AI troops to excellence</div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 40px; padding: 20px; color: #666;">
+        <p>🚀 Built for rapid development • 📚 <a href="README.md">View Documentation</a></p>
+    </footer>
+</body>
+</html>

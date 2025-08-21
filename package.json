@@ -1,0 +1,11 @@
+{
+  "name": "contains-studio-agents",
+  "version": "1.0.0",
+  "description": "A comprehensive collection of specialized AI agents for rapid development",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -c-1 --cors",
+    "dev": "npx http-server . -p 3000 -c-1 --cors"
+  },
+  "keywords": ["ai", "agents", "claude", "development"],
+  "license": "MIT"
+}
