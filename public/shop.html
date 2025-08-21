@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Keramikwerkstatt Kölnberger</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="logo">
+                    <h1>Keramikwerkstatt Kölnberger</h1>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Start</a></li>
+                    <li><a href="/shop" class="nav-link active">Shop</a></li>
+                    <li><a href="/#about" class="nav-link">Über uns</a></li>
+                    <li><a href="/#contact" class="nav-link">Kontakt</a></li>
+                    <li><a href="/admin" class="nav-link admin-link">Admin</a></li>
+                </ul>
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒 <span id="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="shop-main">
+        <div class="container">
+            <div class="shop-header">
+                <h1>Unser Sortiment</h1>
+                <p>Entdecken Sie unsere handgefertigten Keramikwaren</p>
+            </div>
+
+            <div class="shop-layout">
+                <!-- Sidebar mit Filtern -->
+                <aside class="shop-sidebar">
+                    <div class="filter-section">
+                        <h3>Kategorien</h3>
+                        <div id="category-filters">
+                            <!-- Kategorie-Filter werden hier geladen -->
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Preis</h3>
+                        <div class="price-filter">
+                            <input type="range" id="price-range" min="0" max="200" value="200">
+                            <div class="price-display">
+                                Bis <span id="price-value">200</span> €
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Verfügbarkeit</h3>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="in-stock-only" checked>
+                            Nur verfügbare Artikel
+                        </label>
+                    </div>
+
+                    <button id="clear-filters" class="secondary-button">Filter zurücksetzen</button>
+                </aside>
+
+                <!-- Produktbereich -->
+                <div class="shop-content">
+                    <div class="shop-controls">
+                        <div class="search-box">
+                            <input type="text" id="product-search" placeholder="Produkte suchen...">
+                            <button type="button" onclick="searchProducts()">🔍</button>
+                        </div>
+                        
+                        <div class="sort-options">
+                            <select id="sort-select">
+                                <option value="name">Name A-Z</option>
+                                <option value="price-asc">Preis aufsteigend</option>
+                                <option value="price-desc">Preis absteigend</option>
+                                <option value="newest">Neueste zuerst</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="products-grid" class="products-grid">
+                        <!-- Produkte werden hier dynamisch geladen -->
+                    </div>
+
+                    <div id="loading" class="loading hidden">
+                        <p>Produkte werden geladen...</p>
+                    </div>
+
+                    <div id="no-products" class="no-products hidden">
+                        <p>Keine Produkte gefunden.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Warenkorb Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Warenkorb</h3>
+            <button onclick="toggleCart()" class="close-cart">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Warenkorb-Artikel werden hier angezeigt -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Gesamt: <span id="cart-total">0,00 €</span></strong>
+            </div>
+            <button id="checkout-btn" class="primary-button" onclick="goToCheckout()">
+                Zur Kasse
+            </button>
+            <button onclick="clearCart()" class="secondary-button">
+                Warenkorb leeren
+            </button>
+        </div>
+    </div>
+
+    <!-- Produkt Modal -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeProductModal()">&times;</span>
+            <div id="modal-product-details">
+                <!-- Produktdetails werden hier geladen -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Keramikwerkstatt Kölnberger</h4>
+                    <p>Handgefertigte Keramik seit 2003</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/shop">Shop</a></li>
+                        <li><a href="/#about">Über uns</a></li>
+                        <li><a href="/#contact">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Rechtliches</h4>
+                    <ul>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">AGB</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Keramikwerkstatt Alexander Kölnberger. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>

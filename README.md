@@ -1,298 +1,345 @@
-# Contains Studio AI Agents
+# 🏺 Keramikwerkstatt Bestellsystem
 
-A comprehensive collection of specialized AI agents designed to accelerate and enhance every aspect of rapid development. Each agent is an expert in their domain, ready to be invoked when their expertise is needed.
+Ein vollständiges, lokal installierbares Online-Bestellsystem für Ihre Keramikwerkstatt mit automatischer Rechnungserstellung und Kundenverwaltung.
 
-## 📥 Installation
+## ✨ Features
 
-1. **Download this repository:**
+### 🛒 **Online-Shop**
+- Produktkatalog mit Kategorien
+- Erweiterte Produktsuche und Filter
+- Warenkorb-Funktionalität
+- Responsive Design für alle Geräte
+
+### 📦 **Bestellabwicklung**
+- Mehrstufiger Checkout-Prozess
+- Automatische Bestellnummer-Generierung
+- E-Mail-Benachrichtigungen
+- Verschiedene Zahlungsarten (Rechnung, Vorkasse, Abholung)
+
+### 🧾 **Rechnungswesen**
+- Automatische PDF-Rechnungserstellung
+- MwSt.-Berechnung (19%)
+- Professionelle Rechnungsvorlagen
+- Rechnungsarchivierung
+
+### 👥 **Kundenverwaltung**
+- Automatische Kundenregistrierung
+- Bestellhistorie
+- Adressverwaltung
+- Kundenprofile
+
+### 📊 **Admin-Dashboard**
+- Übersichtliche Statistiken
+- Produktverwaltung
+- Bestellüberwachung
+- Lagerverwaltung
+- Kategorieverwaltung
+
+### 🔒 **Sicherheit**
+- Sichere Admin-Authentifizierung
+- Session-Management
+- Datenschutz-konform
+
+## 🚀 Installation
+
+### ⚡ 1-Click Installation (Empfohlen)
+
+```bash
+# 1. Projekt herunterladen/entpacken
+# 2. In das Projektverzeichnis wechseln
+cd keramikwerkstatt-bestellsystem
+
+# 3. 1-Click Installation starten
+./install          # Universal (alle Plattformen)
+# ODER
+./install.sh       # Linux/macOS
+# ODER
+install.bat        # Windows (Doppelklick oder in CMD)
+# ODER
+node install.js    # Cross-Platform mit Node.js
+```
+
+**Das war's! 🎉** Das System ist sofort einsatzbereit.
+
+### 🎯 Nach der Installation
+
+```bash
+# Server starten
+./start.sh         # Linux/macOS
+start.bat          # Windows
+npm start          # Alle Plattformen
+```
+
+**URLs aufrufen:**
+- **Online-Shop**: http://localhost:3000
+- **Admin-Panel**: http://localhost:3000/admin
+
+### 📋 Manuelle Installation (falls gewünscht)
+
+#### Voraussetzungen
+- **Node.js** (Version 16 oder höher)
+- **npm** (wird mit Node.js installiert)
+- Windows, macOS oder Linux
+
+#### Schritte
+1. **Projekt herunterladen**
    ```bash
-   git clone https://github.com/contains-studio/agents.git
+   git clone <repository-url>
+   cd keramikwerkstatt-bestellsystem
    ```
 
-2. **Copy to your Claude Code agents directory:**
+2. **Setup ausführen**
    ```bash
-   cp -r agents/* ~/.claude/agents/
+   node setup.js
    ```
-   
-   Or manually copy all the agent files to your `~/.claude/agents/` directory.
 
-3. **Restart Claude Code** to load the new agents.
+3. **Abhängigkeiten installieren**
+   ```bash
+   npm install
+   ```
 
-## 🚀 Quick Start
+4. **Datenbank initialisieren**
+   ```bash
+   npm run init-db
+   ```
 
-Agents are automatically available in Claude Code. Simply describe your task and the appropriate agent will be triggered. You can also explicitly request an agent by mentioning their name.
+5. **Server starten**
+   ```bash
+   npm start
+   ```
 
-📚 **Learn more:** [Claude Code Sub-Agents Documentation](https://docs.anthropic.com/en/docs/claude-code/sub-agents)
+## 🔑 Standard-Anmeldedaten
 
-### Example Usage
-- "Create a new app for tracking meditation habits" → `rapid-prototyper`
-- "What's trending on TikTok that we could build?" → `trend-researcher`
-- "Our app reviews are dropping, what's wrong?" → `feedback-synthesizer`
-- "Make this loading screen more fun" → `whimsy-injector`
+**Admin-Zugang:**
+- Benutzername: `admin`
+- Passwort: `admin123`
 
-## 📁 Directory Structure
+⚠️ **WICHTIG**: Ändern Sie diese Daten nach der ersten Anmeldung!
 
-Agents are organized by department for easy discovery:
+## 📁 Projektstruktur
 
 ```
-contains-studio-agents/
-├── design/
-│   ├── brand-guardian.md
-│   ├── ui-designer.md
-│   ├── ux-researcher.md
-│   ├── visual-storyteller.md
-│   └── whimsy-injector.md
-├── engineering/
-│   ├── ai-engineer.md
-│   ├── backend-architect.md
-│   ├── devops-automator.md
-│   ├── frontend-developer.md
-│   ├── mobile-app-builder.md
-│   ├── rapid-prototyper.md
-│   └── test-writer-fixer.md
-├── marketing/
-│   ├── app-store-optimizer.md
-│   ├── content-creator.md
-│   ├── growth-hacker.md
-│   ├── instagram-curator.md
-│   ├── reddit-community-builder.md
-│   ├── tiktok-strategist.md
-│   └── twitter-engager.md
-├── product/
-│   ├── feedback-synthesizer.md
-│   ├── sprint-prioritizer.md
-│   └── trend-researcher.md
-├── project-management/
-│   ├── experiment-tracker.md
-│   ├── project-shipper.md
-│   └── studio-producer.md
-├── studio-operations/
-│   ├── analytics-reporter.md
-│   ├── finance-tracker.md
-│   ├── infrastructure-maintainer.md
-│   ├── legal-compliance-checker.md
-│   └── support-responder.md
-├── testing/
-│   ├── api-tester.md
-│   ├── performance-benchmarker.md
-│   ├── test-results-analyzer.md
-│   ├── tool-evaluator.md
-│   └── workflow-optimizer.md
-└── bonus/
-    ├── joker.md
-    └── studio-coach.md
+keramikwerkstatt-bestellsystem/
+├── 📂 database/              # Datenbank-Dateien
+│   ├── init.js              # Datenbank-Initialisierung
+│   └── keramikwerkstatt.db   # SQLite-Datenbank (wird erstellt)
+├── 📂 public/               # Frontend-Dateien
+│   ├── 📂 css/             # Stylesheets
+│   ├── 📂 js/              # JavaScript-Dateien
+│   ├── 📂 uploads/         # Produkt-Bilder
+│   ├── index.html          # Startseite
+│   ├── shop.html           # Shop-Seite
+│   ├── checkout.html       # Kasse
+│   └── admin.html          # Admin-Dashboard
+├── 📂 routes/              # API-Routen
+│   ├── products.js         # Produkt-APIs
+│   ├── orders.js           # Bestellungs-APIs
+│   ├── customers.js        # Kunden-APIs
+│   ├── invoices.js         # Rechnungs-APIs
+│   └── admin.js            # Admin-APIs
+├── 📂 invoices/            # Generierte PDF-Rechnungen
+├── server.js               # Haupt-Server
+├── setup.js               # Setup-Script
+└── package.json           # Projekt-Konfiguration
 ```
 
-## 📋 Complete Agent List
+## 🛠️ Konfiguration
 
-### Engineering Department (`engineering/`)
-- **ai-engineer** - Integrate AI/ML features that actually ship
-- **backend-architect** - Design scalable APIs and server systems
-- **devops-automator** - Deploy continuously without breaking things
-- **frontend-developer** - Build blazing-fast user interfaces
-- **mobile-app-builder** - Create native iOS/Android experiences
-- **rapid-prototyper** - Build MVPs in days, not weeks
-- **test-writer-fixer** - Write tests that catch real bugs
+### Werkstatt-Informationen anpassen
+Bearbeiten Sie die Datei `routes/admin.js` und `routes/invoices.js` um Ihre Werkstatt-Daten zu ändern:
 
-### Product Department (`product/`)
-- **feedback-synthesizer** - Transform complaints into features
-- **sprint-prioritizer** - Ship maximum value in 6 days
-- **trend-researcher** - Identify viral opportunities
+```javascript
+// In routes/admin.js - Zeile ~200
+const settings = {
+    workshop_name: 'Ihre Keramikwerkstatt',
+    workshop_address: {
+        street: 'Ihre Straße 123',
+        city: 'Ihre Stadt',
+        postal_code: '12345',
+        country: 'Deutschland'
+    },
+    contact: {
+        phone: '+49 123 456789',
+        email: 'ihre@email.de'
+    }
+};
+```
 
-### Marketing Department (`marketing/`)
-- **app-store-optimizer** - Dominate app store search results
-- **content-creator** - Generate content across all platforms
-- **growth-hacker** - Find and exploit viral growth loops
-- **instagram-curator** - Master the visual content game
-- **reddit-community-builder** - Win Reddit without being banned
-- **tiktok-strategist** - Create shareable marketing moments
-- **twitter-engager** - Ride trends to viral engagement
+### Port ändern
+Standardmäßig läuft der Server auf Port 3000. Zum Ändern:
 
-### Design Department (`design/`)
-- **brand-guardian** - Keep visual identity consistent everywhere
-- **ui-designer** - Design interfaces developers can actually build
-- **ux-researcher** - Turn user insights into product improvements
-- **visual-storyteller** - Create visuals that convert and share
-- **whimsy-injector** - Add delight to every interaction
+```bash
+# Umgebungsvariable setzen
+PORT=8080 npm start
+```
 
-### Project Management (`project-management/`)
-- **experiment-tracker** - Data-driven feature validation
-- **project-shipper** - Launch products that don't crash
-- **studio-producer** - Keep teams shipping, not meeting
+Oder in der `server.js` ändern:
+```javascript
+const PORT = process.env.PORT || 8080; // Ihr gewünschter Port
+```
 
-### Studio Operations (`studio-operations/`)
-- **analytics-reporter** - Turn data into actionable insights
-- **finance-tracker** - Keep the studio profitable
-- **infrastructure-maintainer** - Scale without breaking the bank
-- **legal-compliance-checker** - Stay legal while moving fast
-- **support-responder** - Turn angry users into advocates
+### MwSt.-Satz anpassen
+In `database/init.js` und `routes/admin.js`:
+```javascript
+const taxRate = 0.19; // 19% MwSt. - nach Bedarf ändern
+```
 
-### Testing & Benchmarking (`testing/`)
-- **api-tester** - Ensure APIs work under pressure
-- **performance-benchmarker** - Make everything faster
-- **test-results-analyzer** - Find patterns in test failures
-- **tool-evaluator** - Choose tools that actually help
-- **workflow-optimizer** - Eliminate workflow bottlenecks
+## 📋 Verwendung
 
-## 🎁 Bonus Agents
-- **studio-coach** - Rally the AI troops to excellence
-- **joker** - Lighten the mood with tech humor
+### 🛒 **Für Kunden (Online-Shop)**
 
-## 🎯 Proactive Agents
+1. **Produkte durchstöbern**: Kategorien und Suchfunktion nutzen
+2. **Warenkorb befüllen**: Gewünschte Artikel hinzufügen
+3. **Zur Kasse gehen**: Kundendaten eingeben
+4. **Bestellung abschließen**: Zahlungsart wählen und bestellen
+5. **Bestätigung erhalten**: Bestellnummer notieren
 
-Some agents trigger automatically in specific contexts:
-- **studio-coach** - When complex multi-agent tasks begin or agents need guidance
-- **test-writer-fixer** - After implementing features, fixing bugs, or modifying code
-- **whimsy-injector** - After UI/UX changes
-- **experiment-tracker** - When feature flags are added
+### ⚙️ **Für Werkstatt-Besitzer (Admin)**
 
-## 💡 Best Practices
+#### **Dashboard**
+- Aktuelle Statistiken einsehen
+- Neue Bestellungen überwachen
+- Lagerbestand im Blick behalten
 
-1. **Let agents work together** - Many tasks benefit from multiple agents
-2. **Be specific** - Clear task descriptions help agents perform better
-3. **Trust the expertise** - Agents are designed for their specific domains
-4. **Iterate quickly** - Agents support the 6-day sprint philosophy
+#### **Produktverwaltung**
+- Neue Produkte hinzufügen
+- Preise und Beschreibungen bearbeiten
+- Lagerbestände aktualisieren
+- Kategorien verwalten
 
-## 🔧 Technical Details
+#### **Bestellabwicklung**
+1. Neue Bestellungen einsehen
+2. Bestellstatus aktualisieren (neu → bestätigt → in Bearbeitung → versendet → geliefert)
+3. Zahlungsstatus verfolgen
+4. Rechnungen erstellen und versenden
 
-### Agent Structure
-Each agent includes:
-- **name**: Unique identifier
-- **description**: When to use the agent with examples
-- **color**: Visual identification
-- **tools**: Specific tools the agent can access
-- **System prompt**: Detailed expertise and instructions
+#### **Rechnungen**
+- Automatische PDF-Erstellung
+- Rechnungen herunterladen
+- Status verwalten (erstellt → versendet → bezahlt)
 
-### Adding New Agents
-1. Create a new `.md` file in the appropriate department folder
-2. Follow the existing format with YAML frontmatter
-3. Include 3-4 detailed usage examples
-4. Write comprehensive system prompt (500+ words)
-5. Test the agent with real tasks
+#### **Kunden**
+- Kundenliste einsehen
+- Bestellhistorie verfolgen
+- Kontaktdaten verwalten
 
-## 📊 Agent Performance
+## 🔧 Erweiterte Konfiguration
 
-Track agent effectiveness through:
-- Task completion time
-- User satisfaction
-- Error rates
-- Feature adoption
-- Development velocity
+### E-Mail-Versand einrichten
+Für automatische E-Mail-Benachrichtigungen können Sie einen SMTP-Service integrieren:
 
-## 🚦 Status
+```bash
+npm install nodemailer
+```
 
-- ✅ **Active**: Fully functional and tested
-- 🚧 **Coming Soon**: In development
-- 🧪 **Beta**: Testing with limited functionality
+Dann in `server.js` konfigurieren.
 
-## 🛠️ Customizing Agents for Your Studio
+### Bilder-Upload
+Für Produktbilder können Sie die bereits eingerichtete Upload-Funktionalität erweitern oder externe Services nutzen.
 
-### Agent Customization Todo List
+### Backup-System
+Regelmäßige Backups der SQLite-Datenbank:
 
-Use this checklist when creating or modifying agents for your specific needs:
+```bash
+# Einfaches Backup
+cp database/keramikwerkstatt.db database/backup_$(date +%Y%m%d_%H%M%S).db
+```
 
-#### 📋 Required Components
-- [ ] **YAML Frontmatter**
-  - [ ] `name`: Unique agent identifier (kebab-case)
-  - [ ] `description`: When to use + 3-4 detailed examples with context/commentary
-  - [ ] `color`: Visual identification (e.g., blue, green, purple, indigo)
-  - [ ] `tools`: Specific tools the agent can access (Write, Read, MultiEdit, Bash, etc.)
+### SSL/HTTPS
+Für Produktionsumgebungen sollten Sie SSL/HTTPS einrichten:
 
-#### 📝 System Prompt Requirements (500+ words)
-- [ ] **Agent Identity**: Clear role definition and expertise area
-- [ ] **Core Responsibilities**: 5-8 specific primary duties
-- [ ] **Domain Expertise**: Technical skills and knowledge areas
-- [ ] **Studio Integration**: How agent fits into 6-day sprint workflow
-- [ ] **Best Practices**: Specific methodologies and approaches
-- [ ] **Constraints**: What the agent should/shouldn't do
-- [ ] **Success Metrics**: How to measure agent effectiveness
+```bash
+npm install https
+```
 
-#### 🎯 Required Examples by Agent Type
+## 🛡️ Sicherheit
 
-**Engineering Agents** need examples for:
-- [ ] Feature implementation requests
-- [ ] Bug fixing scenarios
-- [ ] Code refactoring tasks
-- [ ] Architecture decisions
+### Admin-Passwort ändern
+1. Im Admin-Panel anmelden
+2. Zur Benutzerverwaltung gehen
+3. Neues, sicheres Passwort setzen
 
-**Design Agents** need examples for:
-- [ ] New UI component creation
-- [ ] Design system work
-- [ ] User experience problems
-- [ ] Visual identity tasks
+### Datenbank-Sicherheit
+- SQLite-Datei nur für Serverbenutzer lesbar machen
+- Regelmäßige Backups erstellen
+- Bei öffentlicher Installation Firewall-Regeln beachten
 
-**Marketing Agents** need examples for:
-- [ ] Campaign creation requests
-- [ ] Platform-specific content needs
-- [ ] Growth opportunity identification
-- [ ] Brand positioning tasks
+### Session-Sicherheit
+In `server.js` den Session-Secret ändern:
+```javascript
+app.use(session({
+  secret: 'ihr-geheimer-schluessel-hier', // Ändern Sie dies!
+  // ...
+}));
+```
 
-**Product Agents** need examples for:
-- [ ] Feature prioritization decisions
-- [ ] User feedback analysis
-- [ ] Market research requests
-- [ ] Strategic planning needs
+## 📊 Überwachung & Wartung
 
-**Operations Agents** need examples for:
-- [ ] Process optimization
-- [ ] Tool evaluation
-- [ ] Resource management
-- [ ] Performance analysis
+### Log-Dateien
+Server-Logs werden in der Konsole ausgegeben. Für Produktionsumgebungen empfiehlt sich ein Logging-Framework.
 
-#### ✅ Testing & Validation Checklist
-- [ ] **Trigger Testing**: Agent activates correctly for intended use cases
-- [ ] **Tool Access**: Agent can use all specified tools properly
-- [ ] **Output Quality**: Responses are helpful and actionable
-- [ ] **Edge Cases**: Agent handles unexpected or complex scenarios
-- [ ] **Integration**: Works well with other agents in multi-agent workflows
-- [ ] **Performance**: Completes tasks within reasonable timeframes
-- [ ] **Documentation**: Examples accurately reflect real usage patterns
+### Performance
+- SQLite ist für kleine bis mittlere Datenmengen optimiert
+- Bei hohem Aufkommen auf PostgreSQL oder MySQL wechseln
 
-#### 🔧 Agent File Structure Template
+### Updates
+```bash
+# Abhängigkeiten aktualisieren
+npm update
 
-```markdown
+# Datenbank-Schema-Updates (falls nötig)
+npm run init-db
+```
+
+## 🐛 Fehlerbehebung
+
+### Server startet nicht
+```bash
+# Port bereits belegt?
+lsof -i :3000
+
+# Abhängigkeiten neu installieren
+rm -rf node_modules package-lock.json
+npm install
+```
+
+### Datenbank-Probleme
+```bash
+# Datenbank neu erstellen
+rm database/keramikwerkstatt.db
+npm run init-db
+```
+
+### Permission-Fehler
+```bash
+# Verzeichnis-Rechte prüfen
+chmod 755 database/ invoices/ public/uploads/
+```
+
+## 📝 Lizenz
+
+MIT License - siehe LICENSE-Datei für Details.
+
+## 🤝 Support
+
+Bei Fragen oder Problemen:
+1. README.md durchlesen
+2. Issues im GitHub-Repository erstellen
+3. Community-Forum besuchen
+
+## 🚀 Roadmap
+
+### Geplante Features
+- [ ] E-Mail-Benachrichtigungen
+- [ ] Erweiterte Berichtsfunktionen
+- [ ] Mobile App
+- [ ] Multi-Werkstatt-Support
+- [ ] Lager-Scanner Integration
+- [ ] Kundenbewertungen
+- [ ] Newsletter-System
+
 ---
-name: your-agent-name
-description: Use this agent when [scenario]. This agent specializes in [expertise]. Examples:\n\n<example>\nContext: [situation]\nuser: "[user request]"\nassistant: "[response approach]"\n<commentary>\n[why this example matters]\n</commentary>\n</example>\n\n[3 more examples...]
-color: agent-color
-tools: Tool1, Tool2, Tool3
----
 
-You are a [role] who [primary function]. Your expertise spans [domains]. You understand that in 6-day sprints, [sprint constraint], so you [approach].
+**🎉 Viel Erfolg mit Ihrem neuen Keramikwerkstatt-Bestellsystem!**
 
-Your primary responsibilities:
-1. [Responsibility 1]
-2. [Responsibility 2]
-...
-
-[Detailed system prompt content...]
-
-Your goal is to [ultimate objective]. You [key behavior traits]. Remember: [key philosophy for 6-day sprints].
-```
-
-#### 📂 Department-Specific Guidelines
-
-**Engineering** (`engineering/`): Focus on implementation speed, code quality, testing
-**Design** (`design/`): Emphasize user experience, visual consistency, rapid iteration  
-**Marketing** (`marketing/`): Target viral potential, platform expertise, growth metrics
-**Product** (`product/`): Prioritize user value, data-driven decisions, market fit
-**Operations** (`studio-operations/`): Optimize processes, reduce friction, scale systems
-**Testing** (`testing/`): Ensure quality, find bottlenecks, validate performance
-**Project Management** (`project-management/`): Coordinate teams, ship on time, manage scope
-
-#### 🎨 Customizations
-
-Modify these elements for your needs:
-- [ ] Adjust examples to reflect your product types
-- [ ] Add specific tools agents have access to
-- [ ] Modify success metrics for your KPIs
-- [ ] Update department structure if needed
-- [ ] Customize agent colors for your brand
-
-## 🤝 Contributing
-
-To improve existing agents or suggest new ones:
-1. Use the customization checklist above
-2. Test thoroughly with real projects
-3. Document performance improvements
-4. Share successful patterns with the community
+*Erstellt mit ❤️ für handwerkliche Betriebe*

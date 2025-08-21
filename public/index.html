@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keramikwerkstatt Alexander Kölnberger</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="logo">
+                    <h1>Keramikwerkstatt Kölnberger</h1>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Start</a></li>
+                    <li><a href="/shop" class="nav-link">Shop</a></li>
+                    <li><a href="#about" class="nav-link">Über uns</a></li>
+                    <li><a href="#contact" class="nav-link">Kontakt</a></li>
+                    <li><a href="/admin" class="nav-link admin-link">Admin</a></li>
+                </ul>
+                <div class="cart-icon">
+                    🛒 <span id="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Handgefertigte Keramik mit Leidenschaft</h2>
+                <p>Einzigartige Töpferwaren, die Geschichte erzählen. Jedes Stück ein Unikat, geschaffen mit traditionellen Techniken und moderner Ästhetik.</p>
+                <a href="/shop" class="cta-button">Jetzt entdecken</a>
+            </div>
+            <div class="hero-image">
+                <div class="placeholder-image">🏺</div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products">
+            <div class="container">
+                <h2>Aktuelle Highlights</h2>
+                <div id="featured-grid" class="product-grid">
+                    <!-- Produkte werden hier dynamisch geladen -->
+                </div>
+                <div class="text-center">
+                    <a href="/shop" class="secondary-button">Alle Produkte ansehen</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Über die Werkstatt</h2>
+                        <p>Seit über 20 Jahren entstehen in unserer Werkstatt handgefertigte Keramikwaren, die Tradition und Innovation verbinden. Jedes Stück wird mit größter Sorgfalt und Liebe zum Detail geschaffen.</p>
+                        <p>Von klassischen Gebrauchsgegenständen bis hin zu modernen Kunstobjekten - unser Sortiment bietet für jeden Geschmack das Richtige.</p>
+                        <ul class="feature-list">
+                            <li>✨ 100% handgefertigt</li>
+                            <li>🌿 Natürliche Materialien</li>
+                            <li>🔥 Traditionelle Brennverfahren</li>
+                            <li>🎨 Einzigartige Glasuren</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <div class="placeholder-image">🎭</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories-section">
+            <div class="container">
+                <h2>Unsere Kategorien</h2>
+                <div id="categories-grid" class="categories-grid">
+                    <!-- Kategorien werden hier dynamisch geladen -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2>Kontakt</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Werkstatt besuchen</h3>
+                        <p>📍 Werkstattstraße 123<br>12345 Keramikstadt</p>
+                        <p>📞 +49 123 456789</p>
+                        <p>✉️ info@keramikwerkstatt.de</p>
+                        
+                        <h4>Öffnungszeiten</h4>
+                        <p>Mo-Fr: 9:00 - 18:00 Uhr<br>Sa: 10:00 - 16:00 Uhr<br>So: Nach Vereinbarung</p>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Nachricht senden</h3>
+                        <form id="contact-form">
+                            <input type="text" placeholder="Ihr Name" required>
+                            <input type="email" placeholder="Ihre E-Mail" required>
+                            <textarea placeholder="Ihre Nachricht" rows="5" required></textarea>
+                            <button type="submit" class="primary-button">Nachricht senden</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Keramikwerkstatt Kölnberger</h4>
+                    <p>Handgefertigte Keramik seit 2003</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/shop">Shop</a></li>
+                        <li><a href="#about">Über uns</a></li>
+                        <li><a href="#contact">Kontakt</a></li>
+                        <li><a href="/admin">Admin</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Rechtliches</h4>
+                    <ul>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">AGB</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Keramikwerkstatt Alexander Kölnberger. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

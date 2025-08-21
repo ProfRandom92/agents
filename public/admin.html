@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Keramikwerkstatt</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content login-modal">
+            <h2>Admin-Anmeldung</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Benutzername</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Passwort</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="primary-button">Anmelden</button>
+            </form>
+            <div id="login-error" class="error-message hidden"></div>
+        </div>
+    </div>
+
+    <!-- Admin Interface -->
+    <div id="admin-interface" class="hidden">
+        <header class="admin-header">
+            <div class="admin-nav">
+                <h1>🏺 Keramikwerkstatt Admin</h1>
+                <div class="admin-user">
+                    <span id="admin-username"></span>
+                    <button onclick="logout()" class="logout-btn">Abmelden</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="admin-layout">
+            <!-- Sidebar Navigation -->
+            <nav class="admin-sidebar">
+                <ul class="admin-menu">
+                    <li><a href="#dashboard" class="menu-link active" data-section="dashboard">📊 Dashboard</a></li>
+                    <li><a href="#products" class="menu-link" data-section="products">🏺 Produkte</a></li>
+                    <li><a href="#orders" class="menu-link" data-section="orders">📦 Bestellungen</a></li>
+                    <li><a href="#customers" class="menu-link" data-section="customers">👥 Kunden</a></li>
+                    <li><a href="#invoices" class="menu-link" data-section="invoices">🧾 Rechnungen</a></li>
+                    <li><a href="#categories" class="menu-link" data-section="categories">📂 Kategorien</a></li>
+                    <li><a href="#settings" class="menu-link" data-section="settings">⚙️ Einstellungen</a></li>
+                </ul>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="admin-main">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="admin-section active">
+                    <h2>Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-content">
+                                <h3 id="total-orders">0</h3>
+                                <p>Gesamte Bestellungen</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-content">
+                                <h3 id="total-revenue">0 €</h3>
+                                <p>Gesamtumsatz</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <h3 id="total-customers">0</h3>
+                                <p>Kunden</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏺</div>
+                            <div class="stat-content">
+                                <h3 id="total-products">0</h3>
+                                <p>Produkte</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content">
+                        <div class="recent-orders">
+                            <h3>Neueste Bestellungen</h3>
+                            <div id="recent-orders-list">
+                                <!-- Neueste Bestellungen werden hier geladen -->
+                            </div>
+                        </div>
+                        <div class="alerts">
+                            <h3>Benachrichtigungen</h3>
+                            <div id="alerts-list">
+                                <div class="alert warning">
+                                    <span id="low-stock-count">0</span> Artikel mit niedrigem Lagerbestand
+                                </div>
+                                <div class="alert info">
+                                    <span id="pending-orders-count">0</span> neue Bestellungen
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section id="products-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Produktverwaltung</h2>
+                        <button onclick="showAddProductModal()" class="primary-button">Neues Produkt</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="products-table" class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Kategorie</th>
+                                    <th>Preis</th>
+                                    <th>Lagerbestand</th>
+                                    <th>Status</th>
+                                    <th>Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Produkte werden hier geladen -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="orders-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Bestellverwaltung</h2>
+                        <div class="filters">
+                            <select id="order-status-filter">
+                                <option value="">Alle Status</option>
+                                <option value="neu">Neu</option>
+                                <option value="bestätigt">Bestätigt</option>
+                                <option value="in_bearbeitung">In Bearbeitung</option>
+                                <option value="versendet">Versendet</option>
+                                <option value="geliefert">Geliefert</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="orders-table" class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Bestellnr.</th>
+                                    <th>Kunde</th>
+                                    <th>Datum</th>
+                                    <th>Betrag</th>
+                                    <th>Status</th>
+                                    <th>Zahlung</th>
+                                    <th>Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Bestellungen werden hier geladen -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Customers Section -->
+                <section id="customers-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Kundenverwaltung</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="customers-table" class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>E-Mail</th>
+                                    <th>Ort</th>
+                                    <th>Bestellungen</th>
+                                    <th>Registriert</th>
+                                    <th>Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Kunden werden hier geladen -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Invoices Section -->
+                <section id="invoices-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Rechnungsverwaltung</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="invoices-table" class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Rechnungsnr.</th>
+                                    <th>Bestellung</th>
+                                    <th>Kunde</th>
+                                    <th>Betrag</th>
+                                    <th>Erstellt</th>
+                                    <th>Status</th>
+                                    <th>Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rechnungen werden hier geladen -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Categories Section -->
+                <section id="categories-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Kategorieverwaltung</h2>
+                        <button onclick="showAddCategoryModal()" class="primary-button">Neue Kategorie</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="categories-table" class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Beschreibung</th>
+                                    <th>Produkte</th>
+                                    <th>Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Kategorien werden hier geladen -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings-section" class="admin-section">
+                    <h2>Einstellungen</h2>
+                    <div class="settings-content">
+                        <div class="settings-card">
+                            <h3>Werkstatt-Informationen</h3>
+                            <div class="settings-info">
+                                <p><strong>Name:</strong> Keramikwerkstatt Alexander Kölnberger</p>
+                                <p><strong>Adresse:</strong> Werkstattstraße 123, 12345 Keramikstadt</p>
+                                <p><strong>Telefon:</strong> +49 123 456789</p>
+                                <p><strong>E-Mail:</strong> info@keramikwerkstatt.de</p>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3>System-Informationen</h3>
+                            <div class="settings-info">
+                                <p><strong>Version:</strong> 1.0.0</p>
+                                <p><strong>Datenbank:</strong> SQLite</p>
+                                <p><strong>MwSt.:</strong> 19%</p>
+                                <p><strong>Währung:</strong> EUR</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals für Add/Edit -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('product-modal')">&times;</span>
+            <h2 id="product-modal-title">Produkt hinzufügen</h2>
+            <form id="product-form">
+                <div class="form-group">
+                    <label for="product-name">Name *</label>
+                    <input type="text" id="product-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Beschreibung</label>
+                    <textarea id="product-description" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-price">Preis (€) *</label>
+                        <input type="number" id="product-price" name="price" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Kategorie</label>
+                        <select id="product-category" name="category_id">
+                            <!-- Kategorien werden hier geladen -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-stock">Lagerbestand</label>
+                        <input type="number" id="product-stock" name="stock_quantity" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-weight">Gewicht (kg)</label>
+                        <input type="number" id="product-weight" name="weight" step="0.1" min="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="product-dimensions">Abmessungen</label>
+                    <input type="text" id="product-dimensions" name="dimensions" placeholder="z.B. 20cm x 15cm">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-glazing">Glasur</label>
+                        <input type="text" id="product-glazing" name="glazing">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-firing">Brenntemperatur (°C)</label>
+                        <input type="number" id="product-firing" name="firing_temperature" min="800" max="1400">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal('product-modal')" class="secondary-button">Abbrechen</button>
+                    <button type="submit" class="primary-button">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="category-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('category-modal')">&times;</span>
+            <h2 id="category-modal-title">Kategorie hinzufügen</h2>
+            <form id="category-form">
+                <div class="form-group">
+                    <label for="category-name">Name *</label>
+                    <input type="text" id="category-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="category-description">Beschreibung</label>
+                    <textarea id="category-description" name="description" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal('category-modal')" class="secondary-button">Abbrechen</button>
+                    <button type="submit" class="primary-button">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
