@@ -1,11 +1,31 @@
 {
-  "name": "contains-studio-agents",
+  "name": "keramikwerkstatt-bestellsystem",
   "version": "1.0.0",
-  "description": "A comprehensive collection of specialized AI agents for rapid development",
+  "description": "Vollständiges Online-Bestellsystem für Keramikwerkstatt - lokal installierbar",
+  "main": "server.js",
   "scripts": {
-    "start": "npx http-server . -p 3000 -c-1 --cors",
-    "dev": "npx http-server . -p 3000 -c-1 --cors"
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "setup": "node setup.js",
+    "init-db": "node database/init.js"
   },
-  "keywords": ["ai", "agents", "claude", "development"],
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "multer": "^1.4.5",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "express-session": "^1.17.3",
+    "pdfkit": "^0.13.0",
+    "uuid": "^9.0.0",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "keywords": ["keramik", "bestellsystem", "e-commerce", "lokal", "werkstatt"],
+  "author": "Alexander Kölnberger",
   "license": "MIT"
 }
