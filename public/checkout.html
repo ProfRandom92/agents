@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasse - Keramikwerkstatt Kölnberger</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="logo">
+                    <h1>Keramikwerkstatt Kölnberger</h1>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Start</a></li>
+                    <li><a href="/shop" class="nav-link">Shop</a></li>
+                    <li><a href="/#about" class="nav-link">Über uns</a></li>
+                    <li><a href="/#contact" class="nav-link">Kontakt</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="checkout-main">
+        <div class="container">
+            <div class="checkout-header">
+                <h1>Bestellung abschließen</h1>
+                <div class="checkout-steps">
+                    <div class="step active">1. Kundendaten</div>
+                    <div class="step">2. Lieferadresse</div>
+                    <div class="step">3. Zahlungsart</div>
+                    <div class="step">4. Bestätigung</div>
+                </div>
+            </div>
+
+            <div class="checkout-layout">
+                <div class="checkout-form">
+                    <form id="checkout-form">
+                        <!-- Schritt 1: Kundendaten -->
+                        <div class="checkout-step" id="step-customer">
+                            <h2>Ihre Daten</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">Vorname *</label>
+                                    <input type="text" id="first-name" name="first_name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Nachname *</label>
+                                    <input type="text" id="last-name" name="last_name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-Mail-Adresse *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Telefon</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <button type="button" onclick="nextStep()" class="primary-button">Weiter</button>
+                        </div>
+
+                        <!-- Schritt 2: Lieferadresse -->
+                        <div class="checkout-step hidden" id="step-shipping">
+                            <h2>Lieferadresse</h2>
+                            <div class="form-group">
+                                <label for="address-street">Straße und Hausnummer *</label>
+                                <input type="text" id="address-street" name="address_street" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="address-postal">PLZ *</label>
+                                    <input type="text" id="address-postal" name="address_postal_code" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="address-city">Ort *</label>
+                                    <input type="text" id="address-city" name="address_city" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="address-country">Land</label>
+                                <select id="address-country" name="address_country">
+                                    <option value="Deutschland">Deutschland</option>
+                                    <option value="Österreich">Österreich</option>
+                                    <option value="Schweiz">Schweiz</option>
+                                </select>
+                            </div>
+                            <div class="checkout-actions">
+                                <button type="button" onclick="prevStep()" class="secondary-button">Zurück</button>
+                                <button type="button" onclick="nextStep()" class="primary-button">Weiter</button>
+                            </div>
+                        </div>
+
+                        <!-- Schritt 3: Zahlungsart -->
+                        <div class="checkout-step hidden" id="step-payment">
+                            <h2>Zahlungsart wählen</h2>
+                            <div class="payment-methods">
+                                <label class="payment-method">
+                                    <input type="radio" name="payment_method" value="rechnung" checked>
+                                    <div class="payment-option">
+                                        <strong>Rechnung</strong>
+                                        <p>Zahlung binnen 14 Tagen nach Erhalt der Ware</p>
+                                    </div>
+                                </label>
+                                <label class="payment-method">
+                                    <input type="radio" name="payment_method" value="vorkasse">
+                                    <div class="payment-option">
+                                        <strong>Vorkasse</strong>
+                                        <p>Überweisung vor Versand der Ware</p>
+                                    </div>
+                                </label>
+                                <label class="payment-method">
+                                    <input type="radio" name="payment_method" value="abholung">
+                                    <div class="payment-option">
+                                        <strong>Abholung</strong>
+                                        <p>Barzahlung bei Abholung in der Werkstatt</p>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="order-notes">Anmerkungen zur Bestellung</label>
+                                <textarea id="order-notes" name="notes" rows="3" placeholder="Besondere Wünsche oder Anmerkungen..."></textarea>
+                            </div>
+                            <div class="checkout-actions">
+                                <button type="button" onclick="prevStep()" class="secondary-button">Zurück</button>
+                                <button type="button" onclick="nextStep()" class="primary-button">Weiter</button>
+                            </div>
+                        </div>
+
+                        <!-- Schritt 4: Bestätigung -->
+                        <div class="checkout-step hidden" id="step-confirmation">
+                            <h2>Bestellung bestätigen</h2>
+                            <div class="order-summary">
+                                <h3>Ihre Bestellung</h3>
+                                <div id="order-items-summary">
+                                    <!-- Bestellübersicht wird hier angezeigt -->
+                                </div>
+                            </div>
+                            
+                            <div class="customer-summary">
+                                <h3>Kundendaten</h3>
+                                <div id="customer-summary-content">
+                                    <!-- Kundendaten-Zusammenfassung -->
+                                </div>
+                            </div>
+
+                            <div class="terms-checkbox">
+                                <label>
+                                    <input type="checkbox" id="accept-terms" required>
+                                    Ich akzeptiere die <a href="#" target="_blank">AGB</a> und <a href="#" target="_blank">Datenschutzerklärung</a>
+                                </label>
+                            </div>
+
+                            <div class="checkout-actions">
+                                <button type="button" onclick="prevStep()" class="secondary-button">Zurück</button>
+                                <button type="submit" class="primary-button large">Kostenpflichtig bestellen</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Bestellübersicht Sidebar -->
+                <div class="order-sidebar">
+                    <div class="order-summary-card">
+                        <h3>Ihre Bestellung</h3>
+                        <div id="cart-items-summary">
+                            <!-- Warenkorb-Zusammenfassung -->
+                        </div>
+                        <div class="order-totals">
+                            <div class="total-row">
+                                <span>Zwischensumme:</span>
+                                <span id="subtotal">0,00 €</span>
+                            </div>
+                            <div class="total-row">
+                                <span>MwSt. (19%):</span>
+                                <span id="tax-amount">0,00 €</span>
+                            </div>
+                            <div class="total-row total-final">
+                                <strong>
+                                    <span>Gesamtbetrag:</span>
+                                    <span id="total-amount">0,00 €</span>
+                                </strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="security-info">
+                        <h4>🔒 Sicher bestellen</h4>
+                        <ul>
+                            <li>✓ SSL-verschlüsselte Übertragung</li>
+                            <li>✓ Sichere Zahlungsabwicklung</li>
+                            <li>✓ Datenschutz garantiert</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="success-content">
+                <div class="success-icon">✅</div>
+                <h2>Bestellung erfolgreich!</h2>
+                <p>Vielen Dank für Ihre Bestellung. Sie erhalten in Kürze eine Bestätigungsmail.</p>
+                <div class="order-details">
+                    <p><strong>Bestellnummer:</strong> <span id="order-number"></span></p>
+                    <p><strong>Gesamtbetrag:</strong> <span id="final-total"></span></p>
+                </div>
+                <button onclick="goToHome()" class="primary-button">Zur Startseite</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Keramikwerkstatt Kölnberger</h4>
+                    <p>Handgefertigte Keramik seit 2003</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/shop">Shop</a></li>
+                        <li><a href="/#about">Über uns</a></li>
+                        <li><a href="/#contact">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Rechtliches</h4>
+                    <ul>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">AGB</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Keramikwerkstatt Alexander Kölnberger. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>
