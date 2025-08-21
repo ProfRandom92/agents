@@ -1,0 +1,134 @@
+#!/bin/bash
+
+# 🏺 Keramikwerkstatt Bestellsystem - Universal 1-Click Installer
+# Automatische Plattform-Erkennung und Installation
+
+# Farben
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+PURPLE='\033[0;35m'
+NC='\033[0m'
+
+# Header anzeigen
+echo -e "${PURPLE}"
+echo "🏺 =============================================="
+echo "   KERAMIKWERKSTATT BESTELLSYSTEM"
+echo "   Universal 1-Click Installer"
+echo "=============================================== 🏺"
+echo -e "${NC}"
+
+# Betriebssystem erkennen
+detect_platform() {
+    case "$(uname -s)" in
+        Darwin*)    PLATFORM="macOS";;
+        Linux*)     PLATFORM="Linux";;
+        CYGWIN*|MINGW*|MSYS*) PLATFORM="Windows";;
+        *)          PLATFORM="Unknown";;
+    esac
+    echo -e "${BLUE}Erkannte Plattform: ${PLATFORM}${NC}"
+}
+
+# Node.js Installation prüfen/anbieten
+check_nodejs() {
+    if ! command -v node &> /dev/null; then
+        echo -e "${YELLOW}Node.js ist nicht installiert!${NC}"
+        echo ""
+        echo "Bitte installieren Sie Node.js von einer der folgenden Quellen:"
+        echo ""
+        echo "📥 Offizielle Website:"
+        echo "   https://nodejs.org/ (empfohlen für alle Plattformen)"
+        echo ""
+        echo "📦 Paket-Manager:"
+        
+        case $PLATFORM in
+            "macOS")
+                echo "   brew install node"
+                echo "   oder über den Node.js Installer"
+                ;;
+            "Linux")
+                echo "   Ubuntu/Debian: sudo apt install nodejs npm"
+                echo "   CentOS/RHEL: sudo yum install nodejs npm"
+                echo "   Arch Linux: sudo pacman -S nodejs npm"
+                ;;
+            "Windows")
+                echo "   winget install OpenJS.NodeJS"
+                echo "   oder über den Windows Installer"
+                ;;
+        esac
+        
+        echo ""
+        echo "Nach der Installation führen Sie dieses Script erneut aus."
+        exit 1
+    fi
+    
+    echo -e "${GREEN}✓ Node.js $(node --version) gefunden${NC}"
+}
+
+# Installer auswählen und ausführen
+run_installer() {
+    echo -e "${BLUE}Starte Installation...${NC}"
+    echo ""
+    
+    # Prüfen ob Node.js verfügbar ist
+    if command -v node &> /dev/null; then
+        echo -e "${GREEN}Verwende Node.js Cross-Platform Installer...${NC}"
+        node install.js
+    else
+        echo -e "${YELLOW}Node.js nicht verfügbar, verwende plattform-spezifischen Installer...${NC}"
+        
+        case $PLATFORM in
+            "Windows")
+                echo "Führen Sie install.bat aus"
+                ;;
+            *)
+                echo "Führen Sie install.sh aus"
+                ;;
+        esac
+    fi
+}
+
+# Hilfe anzeigen
+show_help() {
+    echo "🏺 Keramikwerkstatt Bestellsystem - Installer"
+    echo ""
+    echo "VERWENDUNG:"
+    echo "   ./install           - Automatische Installation"
+    echo "   ./install --help    - Diese Hilfe anzeigen"
+    echo ""
+    echo "MANUELLE INSTALLATION:"
+    echo "   ./install.sh        - Unix/Linux/macOS Installation"
+    echo "   install.bat         - Windows Installation" 
+    echo "   node install.js     - Cross-Platform Installation"
+    echo ""
+    echo "NACH DER INSTALLATION:"
+    echo "   ./start.sh          - Server starten (Unix/Linux/macOS)"
+    echo "   start.bat           - Server starten (Windows)"
+    echo "   npm start           - Server starten (alle Plattformen)"
+    echo ""
+    echo "URLs:"
+    echo "   http://localhost:3000       - Online-Shop"
+    echo "   http://localhost:3000/admin - Admin-Panel"
+    echo ""
+    echo "Admin-Login: admin / admin123"
+    echo ""
+}
+
+# Haupt-Funktion
+main() {
+    case "${1:-}" in
+        --help|-h|help)
+            show_help
+            exit 0
+            ;;
+        *)
+            detect_platform
+            check_nodejs
+            run_installer
+            ;;
+    esac
+}
+
+# Script ausführen
+main "$@"
