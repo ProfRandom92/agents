@@ -68,6 +68,7 @@ contains-studio-agents/
 │   └── studio-producer.md
 ├── studio-operations/
 │   ├── analytics-reporter.md
+│   ├── ceramic-workshop-manager.md
 │   ├── finance-tracker.md
 │   ├── infrastructure-maintainer.md
 │   ├── legal-compliance-checker.md
@@ -122,6 +123,7 @@ contains-studio-agents/
 
 ### Studio Operations (`studio-operations/`)
 - **analytics-reporter** - Turn data into actionable insights
+- **ceramic-workshop-manager** - Coordinate pottery studio operations
 - **finance-tracker** - Keep the studio profitable
 - **infrastructure-maintainer** - Scale without breaking the bank
 - **legal-compliance-checker** - Stay legal while moving fast
