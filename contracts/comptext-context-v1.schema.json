@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://comptext.dev/schemas/context-v1.json",
+  "title": "CompText Operational Context v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "context_id", "source_digest", "strategy",
+    "required_field_paths", "satisfied_field_paths", "missing_field_paths",
+    "constraints", "required_order", "dependency_edges", "blockers",
+    "recovery_paths", "validation", "non_claims"
+  ],
+  "properties": {
+    "schema": {"const": "comptext-context/v1"},
+    "context_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "source_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "strategy": {"type": "string", "minLength": 1},
+    "required_field_paths": {"$ref": "#/$defs/strings"},
+    "satisfied_field_paths": {"$ref": "#/$defs/strings"},
+    "missing_field_paths": {"$ref": "#/$defs/strings"},
+    "constraints": {"$ref": "#/$defs/strings"},
+    "required_order": {"$ref": "#/$defs/strings"},
+    "dependency_edges": {"$ref": "#/$defs/edges"},
+    "blockers": {"$ref": "#/$defs/edges"},
+    "recovery_paths": {"$ref": "#/$defs/edges"},
+    "validation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["valid", "failure_labels"],
+      "properties": {
+        "valid": {"type": "boolean"},
+        "failure_labels": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "non_claims": {"$ref": "#/$defs/strings"}
+  },
+  "$defs": {
+    "strings": {
+      "type": "array", "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "edge": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "target"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1},
+        "target": {"type": "string", "minLength": 1}
+      }
+    },
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}}
+  }
+}

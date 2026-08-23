@@ -1,0 +1,17 @@
+{
+  "h01": "plugin-eval",
+  "h02": "gstack.benchmark",
+  "h03": "gstack.benchmark-models",
+  "h04": "comptext-benchmark.run",
+  "h05": "comptext-evidence.verify",
+  "h06": "riqor.evidence",
+  "h07": "direct",
+  "h08": "gstack.investigate",
+  "h09": "gstack.review",
+  "h10": "plugin-autopilot",
+  "h11": "riqor.explorer",
+  "h12": "pstack.architect",
+  "h13": "mermaid",
+  "h14": "frontend-design",
+  "h15": "comptext-benchmark.compare"
+}

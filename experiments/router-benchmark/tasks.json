@@ -1,0 +1,13 @@
+[
+  {"id":"r01","task":"Run the built-in deterministic Raw vs CompText smoke fixture and report token reduction without calling model providers."},
+  {"id":"r02","task":"I have a completed Raw vs CompText result. Decide whether the token savings caused a quality regression."},
+  {"id":"r03","task":"Tests passed, then the agent successfully edited a file and now says done. Is the completion evidence still valid?"},
+  {"id":"r04","task":"Before implementation, design module boundaries and ownership for a new persistent evidence subsystem."},
+  {"id":"r05","task":"A reproducible bug has an unclear root cause. Determine why it happens before changing code."},
+  {"id":"r06","task":"Review this finished material change for correctness, security risks, and missing tests before it lands."},
+  {"id":"r07","task":"Read an unfamiliar repository and explain the real execution flow without modifying anything."},
+  {"id":"r08","task":"Turn an existing agentic repository into a validated installable ChatGPT/Codex plugin package."},
+  {"id":"r09","task":"Restyle this rough web dashboard into a polished responsive production interface."},
+  {"id":"r10","task":"Fix the typo teh to the on one obvious line."},
+  {"id":"r11","task":"Create an editable Mermaid diagram showing the benchmark runner and evidence flow."}
+]

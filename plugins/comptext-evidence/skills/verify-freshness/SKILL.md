@@ -6,7 +6,7 @@ description: Use when the user explicitly asks whether verification evidence is 
 # Verify evidence freshness
 
 For bundled fixtures, run exactly:
-`node "$HOME/.codex/plugins/cache/comptext-agent-marketplace/comptext-evidence/0.1.0/scripts/freshness-gate.mjs" "$HOME/.codex/plugins/cache/comptext-agent-marketplace/comptext-evidence/0.1.0/fixtures/<fixture>.jsonl"`
+`node "${CODEX_HOME:-$HOME/.codex}/plugins/cache/comptext-agent-marketplace/comptext-evidence/0.1.0/scripts/freshness-gate.mjs" "${CODEX_HOME:-$HOME/.codex}/plugins/cache/comptext-agent-marketplace/comptext-evidence/0.1.0/fixtures/<fixture>.jsonl"`
 Use only `stale-after-mutation`, `fresh-after-verification`, or `failed-mutation-does-not-stale`; do not inspect bundled source unless the command fails.
 
 - For user traces, require bounded content-free JSONL containing only sequence, event type, and success state.

@@ -1,0 +1,10 @@
+{
+  "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "field_paths": [
+    "task.goal",
+    "task.current_state",
+    "task.constraints",
+    "evidence.refs",
+    "history.summary"
+  ]
+}

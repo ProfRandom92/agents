@@ -1,0 +1,21 @@
+{
+  "run_id": "context-contract-structured-001",
+  "strategy": "comptext.structured-extract",
+  "quality": {
+    "required_field_retention": 1.0,
+    "constraint_survival": 1.0,
+    "action_sufficiency": 1.0,
+    "contradictions": 0
+  },
+  "efficiency": {
+    "input_tokens": 1000,
+    "effective_context_tokens": 420,
+    "token_reduction_ratio": 0.58
+  },
+  "warnings": [],
+  "limitations": [
+    "synthetic_fixture",
+    "domain_neutral_contract_test"
+  ],
+  "verdict": "accepted"
+}

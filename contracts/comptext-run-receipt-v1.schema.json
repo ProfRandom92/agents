@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://comptext.dev/schemas/run-receipt-v1.json",
+  "title": "CompText Run Receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "run_id", "source_digest", "evidence_digest", "strategy",
+    "quality", "efficiency", "freshness", "warnings", "limitations",
+    "verdict", "canonical_digest"
+  ],
+  "properties": {
+    "schema": {"const": "comptext-run-receipt/v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "source_digest": {"$ref": "#/$defs/digest"},
+    "evidence_digest": {"$ref": "#/$defs/digest"},
+    "strategy": {"type": "string", "minLength": 1},
+    "quality": {"type": "object"},
+    "efficiency": {"type": "object"},
+    "freshness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["verified", "reason"],
+      "properties": {
+        "verified": {"type": "boolean"},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "warnings": {"$ref": "#/$defs/strings"},
+    "limitations": {"$ref": "#/$defs/strings"},
+    "verdict": {
+      "enum": ["accepted", "rejected", "inconclusive", "blocked"]
+    },
+    "canonical_digest": {"$ref": "#/$defs/digest"}
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "strings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    }
+  }
+}

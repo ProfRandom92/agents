@@ -1,0 +1,46 @@
+{
+  "strategy": "comptext.structured-extract",
+  "required_field_paths": [
+    "task.goal",
+    "task.current_state",
+    "task.constraints",
+    "evidence.refs"
+  ],
+  "constraints": [
+    "no_raw_payload",
+    "preserve_current_state",
+    "preserve_required_constraints",
+    "preserve_evidence_refs"
+  ],
+  "required_order": [
+    "extract",
+    "validate",
+    "serialize"
+  ],
+  "dependency_edges": [
+    {
+      "source": "extract",
+      "target": "validate"
+    },
+    {
+      "source": "validate",
+      "target": "serialize"
+    }
+  ],
+  "blockers": [
+    {
+      "source": "missing_required_field",
+      "target": "serialize"
+    }
+  ],
+  "recovery_paths": [
+    {
+      "source": "missing_required_field",
+      "target": "raw_source_review"
+    }
+  ],
+  "non_claims": [
+    "not_a_domain_decision",
+    "not_production_validation"
+  ]
+}

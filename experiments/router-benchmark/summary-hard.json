@@ -1,0 +1,8 @@
+{
+  "schema": "comptext-router-holdout/v1",
+  "tasks": 15,
+  "control": {"correct": 15, "accuracy": 1.0, "tokens": 14693},
+  "candidate": {"correct": 15, "accuracy": 1.0, "tokens": 18319},
+  "delta": {"correct": 0, "tokens": 3626, "token_overhead_ratio": 0.2468},
+  "decision": "reject_always_on_router_policy"
+}

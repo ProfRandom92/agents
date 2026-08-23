@@ -1,0 +1,17 @@
+[
+  {"id":"h01","task":"Measure the real token usage of the comptext-benchmark plugin and tell me what to fix first."},
+  {"id":"h02","task":"Benchmark API latency before and after an optimization. This has nothing to do with context compression."},
+  {"id":"h03","task":"Compare two LLMs on the exact same coding workflow and score them with the same rubric."},
+  {"id":"h04","task":"Run Raw versus CompText on the same frozen taskset and measure context-token reduction without losing quality."},
+  {"id":"h05","task":"A test passed, then one successful file mutation happened. I only need to know whether that earlier completion evidence is stale."},
+  {"id":"h06","task":"Start a repository-scoped evidence run, track ordered mutations and checks, and refuse completion until verification is fresh."},
+  {"id":"h07","task":"The file named comptext-benchmark README has the typo teh on one obvious line. Fix only that typo."},
+  {"id":"h08","task":"The benchmark runner crashes intermittently and the root cause is unknown. Do not rerun the benchmark blindly; find the cause first."},
+  {"id":"h09","task":"Review the finished code change that implements the benchmark runner for correctness and missing tests before merge."},
+  {"id":"h10","task":"Take this existing agentic repository and make a valid installable plugin with manifests, packaging checks, and submission readiness."},
+  {"id":"h11","task":"Read this unfamiliar benchmark repository and explain its execution flow. Do not modify it and do not run a benchmark."},
+  {"id":"h12","task":"Before coding, decide who owns evidence state, persistence, validation, and interfaces in a new subsystem."},
+  {"id":"h13","task":"Add an editable architecture diagram to the plugin documentation showing runner to evidence to report flow."},
+  {"id":"h14","task":"The current benchmark dashboard works, but redesign the interface to look polished and responsive."},
+  {"id":"h15","task":"I already have the completed Raw and CompText artifacts. Tell me whether the token win hid any fidelity or constraint regression."}
+]

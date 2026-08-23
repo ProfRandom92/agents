@@ -1,0 +1,17 @@
+[
+  {"id":"direct","description":"Handle trivial or ordinary work without loading a specialist."},
+  {"id":"comptext-benchmark.run","description":"Run or rerun Raw vs CompText context-compression benchmark experiments."},
+  {"id":"comptext-benchmark.compare","description":"Judge completed Raw vs CompText evidence, quality regressions, and efficiency deltas."},
+  {"id":"comptext-evidence.verify","description":"Check one bounded trace for completion-evidence freshness after mutations."},
+  {"id":"plugin-eval","description":"Evaluate a local skill or plugin, measure token usage, score structure, and identify fixes."},
+  {"id":"gstack.benchmark","description":"Measure general software or system performance against a known baseline."},
+  {"id":"gstack.benchmark-models","description":"Compare model performance on the same bounded workflow with explicit scoring."},
+  {"id":"gstack.investigate","description":"Investigate unclear defects and root cause before changing code."},
+  {"id":"gstack.review","description":"Review finished material code changes for correctness, security, and missing tests."},
+  {"id":"riqor.evidence","description":"Operate a repository-scoped evidence run, ordered trace, verification gate, and defensible completion claim."},
+  {"id":"riqor.explorer","description":"Read-only codebase exploration to gather evidence before changes."},
+  {"id":"pstack.architect","description":"Design types, interfaces, ownership, module boundaries, and data flow before implementation."},
+  {"id":"plugin-autopilot","description":"Convert, validate, package, and prepare an agentic repository as a ChatGPT/Codex plugin."},
+  {"id":"frontend-design","description":"Create or substantially restyle polished responsive web UI."},
+  {"id":"mermaid","description":"Create an editable Mermaid technical diagram."}
+]

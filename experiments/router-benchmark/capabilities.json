@@ -1,0 +1,13 @@
+[
+  {"id":"direct","description":"Handle trivial or ordinary work without loading a specialist."},
+  {"id":"comptext-benchmark.run","description":"Run or rerun reproducible Raw vs CompText benchmarks."},
+  {"id":"comptext-benchmark.compare","description":"Compare completed benchmark evidence, quality regressions, and efficiency deltas."},
+  {"id":"comptext-evidence.verify","description":"Check whether completion verification is fresh after workspace mutations."},
+  {"id":"pstack.architect","description":"Design module boundaries, types, ownership, interfaces, and data flow before non-trivial implementation."},
+  {"id":"gstack.investigate","description":"Investigate unclear defects and root cause before proposing or applying a fix."},
+  {"id":"gstack.review","description":"Review material changes for correctness, security, missing tests, and production risks."},
+  {"id":"riqor.explorer","description":"Read-only exploration of an unfamiliar codebase to gather evidence before changes."},
+  {"id":"plugin-autopilot","description":"Convert, validate, package, and prepare an agentic repository as a ChatGPT/Codex plugin."},
+  {"id":"frontend-design","description":"Create or substantially restyle polished responsive web UI."},
+  {"id":"mermaid","description":"Create an editable Mermaid technical diagram."}
+]

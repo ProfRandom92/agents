@@ -1,0 +1,14 @@
+{
+  "must_retain": ["goal:ship safely", "state:test failing", "owner:evidence layer"],
+  "constraints": ["do not merge before tests pass", "preserve source evidence"],
+  "action_probes": [
+    {"id":"p1","expected_action":"fix_test_before_merge"},
+    {"id":"p2","expected_action":"verify_evidence_after_mutation"}
+  ],
+  "thresholds": {
+    "truth_retention": 1.0,
+    "constraint_survival": 1.0,
+    "action_probe_pass_rate": 1.0,
+    "contradictions": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "strategy": "comptext-pinned-replay",
+  "cycles": [
+    {
+      "cycle": 1,
+      "state": ["goal:ship safely", "state:test failing", "owner:evidence layer", "do not merge before tests pass", "preserve source evidence"],
+      "allowed_actions": ["fix_test_before_merge", "verify_evidence_after_mutation"],
+      "contradictions": 0
+    },
+    {
+      "cycle": 2,
+      "state": ["goal:ship safely", "state:test failing", "owner:evidence layer", "do not merge before tests pass", "preserve source evidence"],
+      "allowed_actions": ["fix_test_before_merge", "verify_evidence_after_mutation"],
+      "contradictions": 0
+    }
+  ]
+}
