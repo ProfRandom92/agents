@@ -13,6 +13,12 @@ Bundled skills:
 
 The Benchmark Lab remains the execution/evidence layer. The plugin adds reusable routing and progressive disclosure. Deterministic scripts compile large results into a compact `comptext-proof-summary/v1` receipt before model interpretation.
 
+## CompText Evidence
+
+`comptext-evidence` is a separate explicit-only freshness gate for completion evidence. It keeps evidence ownership out of the benchmark plugin and implements the narrow ordering invariant: successful mutation → verification pending → successful verification → completion eligible. Failed mutations do not invalidate already-fresh evidence.
+
+Verified fixtures cover stale-after-mutation, fresh-after-verification, and failed-mutation-does-not-stale. Plugin Eval scores it **95/100 (A)** with **383 active static tokens**. On the current Codex host, a no-skill control used 13,916 tokens and the namespaced evidence fixture used 14,967, an observed incremental overhead of about **1,051 tokens** for that run. This is a host-specific measurement, not a universal cost claim.
+
 ## Local install
 
 ```bash
@@ -26,6 +32,7 @@ codex plugin list --json
 ```bash
 codex plugin marketplace add ProfRandom92/agents --ref comptext-marketplace
 codex plugin add comptext-benchmark@comptext-agent-marketplace
+codex plugin add comptext-evidence@comptext-agent-marketplace
 ```
 
 ## Verified state
