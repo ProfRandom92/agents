@@ -16,7 +16,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "CompText Guard",
-    "shortDescription": "Local safety hooks for autonomous repo work.",
+    "shortDescription": "Guard autonomous repo work.",
     "longDescription": "Block secret reads and unscoped Git, GitHub, release, and deploy writes while warning on protected repository paths.",
     "developerName": "CompText Labs",
     "category": "Developer Tools",
@@ -24,10 +24,13 @@
     "websiteURL": "https://github.com/ProfRandom92/agents/tree/comptext-marketplace/plugins/comptext-guard",
     "privacyPolicyURL": "https://github.com/ProfRandom92/agents/blob/comptext-marketplace/plugins/comptext-guard/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/ProfRandom92/agents/blob/comptext-marketplace/plugins/comptext-guard/TERMS.md",
-    "brandColor": "#17232E",
+    "brandColor": "#A85F00",
     "defaultPrompt": [
       "Check whether this repository action is compatible with the CompText Guard policy."
     ],
-    "screenshots": []
+    "screenshots": [],
+    "logo": "./assets/logo-light.svg",
+    "logoDark": "./assets/logo-dark.svg",
+    "composerIcon": "./assets/logo-dark.svg"
   }
 }

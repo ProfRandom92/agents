@@ -2,14 +2,21 @@
   "name": "comptext-benchmark",
   "version": "0.1.5",
   "description": "Run, inspect, and compare reproducible Raw vs CompText benchmarks with quality-first evidence.",
-  "author": { "name": "CompText Labs" },
+  "author": {
+    "name": "CompText Labs"
+  },
   "homepage": "https://github.com/ProfRandom92/agents/tree/comptext-marketplace/plugins/comptext-benchmark",
   "repository": "https://github.com/ProfRandom92/agents",
-  "keywords": ["benchmark", "context-compression", "evaluation", "comptext"],
+  "keywords": [
+    "benchmark",
+    "context-compression",
+    "evaluation",
+    "comptext"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "CompText Benchmark",
-    "shortDescription": "Benchmark Raw vs CompText with evidence.",
+    "shortDescription": "Benchmark Raw vs CompText.",
     "longDescription": "Run, inspect, and compare Raw versus CompText experiments while keeping quality and efficiency separate and preserving evidence.",
     "developerName": "CompText Labs",
     "category": "Developer Tools",
@@ -17,8 +24,13 @@
     "websiteURL": "https://github.com/ProfRandom92/agents/tree/comptext-marketplace/plugins/comptext-benchmark",
     "privacyPolicyURL": "https://github.com/ProfRandom92/agents/blob/comptext-marketplace/plugins/comptext-benchmark/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/ProfRandom92/agents/blob/comptext-marketplace/plugins/comptext-benchmark/TERMS.md",
-    "brandColor": "#17232E",
-    "defaultPrompt": ["Run a reproducible Raw vs CompText benchmark and report quality separately from token efficiency."],
-    "screenshots": []
+    "brandColor": "#6A4BD8",
+    "defaultPrompt": [
+      "Run a reproducible Raw vs CompText benchmark and report quality separately from token efficiency."
+    ],
+    "screenshots": [],
+    "logo": "./assets/logo-light.svg",
+    "logoDark": "./assets/logo-dark.svg",
+    "composerIcon": "./assets/logo-dark.svg"
   }
 }
